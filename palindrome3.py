@@ -1,10 +1,22 @@
 import sys
+
 if len(sys.argv) == 2:
-    text = sys.argv[1]
-    print("User provided input:")
+    script_name = sys.argv[0]
+    s = sys.argv[1]
+    print("User provided string:")
 else:
-    print("No command-line input provided. Using manual input:")
-if text == text[::-1]:
-    print("It is a palindrome.")
+    script_name = sys.argv[0]
+    s = "madam"
+    print("No input given - using default string:")
+
+original = s.lower()
+
+reverse = ""
+for ch in original:
+    reverse = ch + reverse
+
+if original == reverse:
+    result = "Palindrome"
 else:
-    print("It is not a palindrome.")
+    result = "Not a Palindrome"
+
